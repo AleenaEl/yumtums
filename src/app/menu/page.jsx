@@ -36,7 +36,6 @@ export default function Menu ()  {
   return (
     <div className=" bg-neutral-800 py-8">
       <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
-       
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -95,10 +94,11 @@ export default function Menu ()  {
                 onClick={() => setSelectedCategory(category)}
                 variant={selectedCategory === category ? "default" : "outline"}
                 className={`text-orange-600 border-orange-50 px-4 py-2 border
-                  ${selectedCategory === category
-                    ? "bg-orange-50 text-orange-600 whitespace-nowrap rounded-full text-xs"
-                    : "whitespace-nowrap hover:bg-orange-50 hover:text-orange-500 hover:border-orange-500 rounded-full text-xs"}`
-                }
+                  ${
+                    selectedCategory === category
+                      ? "bg-orange-50 text-orange-600 whitespace-nowrap rounded-full text-xs"
+                      : "whitespace-nowrap hover:bg-orange-50 hover:text-orange-500 hover:border-orange-500 rounded-full text-xs"
+                  }`}
               >
                 {category}
               </button>
@@ -138,14 +138,13 @@ export default function Menu ()  {
               <div className="text-6xl mb-4">🍽️</div>
               <h3 className="mb-2">No items found</h3>
               <p className="text-gray-600">
-                Try adjusting your search or filter to find what you're looking
-                for
+                Try adjusting your search or filter to find what you&apos;re
+                looking for
               </p>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Items Count */}
         {filteredItems.length > 0 && (
           <motion.div
             initial={{ opacity: 0 }}

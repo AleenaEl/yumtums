@@ -136,7 +136,6 @@ export default function HomePage() {
             </Button>
           </div>
 
-          
           {searchQuery ? (
             filteredfoods.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -153,11 +152,12 @@ export default function HomePage() {
               </div>
             ) : (
               <div className="text-center py-16 text-white/70">
-                <p className="text-lg">No results found for "{searchQuery}".</p>
+                <p className="text-lg">
+                  No results found for &quot;{searchQuery}&quot;.
+                </p>
               </div>
             )
           ) : (
-            
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
               {popularItems.map((food, index) => (
                 <motion.div

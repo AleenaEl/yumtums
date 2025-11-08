@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAppContext } from "@/context/AppContext";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 
 export default function Checkout() {
@@ -114,7 +115,7 @@ export default function Checkout() {
           </motion.div>
           <h2 className="mb-2">Order Placed Successfully!</h2>
           <p className="text-gray-600 mb-4">
-            Thank you for your order. We'll deliver it to you soon!
+            Thank you for your order. We&apos;ll deliver it to you soon!
           </p>
           <div className="bg-orange-50 rounded-lg p-4 mb-6">
             <p className="text-sm text-gray-600 mb-1">Order Total</p>
@@ -291,11 +292,13 @@ export default function Checkout() {
                 {cart.map((item) => (
                   <div key={item.id} className="flex items-center gap-3">
                     <div className="w-16 h-16 rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="w-full h-full object-cover"
-                      />
+                     <Image
+                              src={item.image}
+                              alt={item.name}
+                              width={80}
+                              height={80}
+                              className="w-full h-full object-cover"
+                            />
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm truncate">{item.name}</p>
